@@ -1,14 +1,9 @@
 import math
 
-alphabet_pl = "aąbcćdeęfghijklłmnńoóprsśtuwyzźż"
-alphabet_en = "abcdefghijklmnopqrstuvwxyz"
-
-lang = int(input("W jakim języku będzie słowo? 1 - polski, 2 - angielski: "))
-while lang != 1 and lang != 2:
-    lang = int(input("Niepoprawna wartość. Wpisz 1 dla języka polskiego lub 2 dla języka angielskiego. "))
+alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 word = input("Podaj słowo do zaszyfrowania: ")
-while not word.isalpha():
+while not word or not all(character in alphabet for character in word):
     word = input("Niepoprawna wartość. Podaj słowo do zaszyfrowania WYŁĄCZNIE literami: ")
 
 ch1 = int(input("Wybierz liczbę 1 lub 2: "))
@@ -31,7 +26,8 @@ text = text.partition(".")[2]
 coded = ""
 
 for character, digit in zip(word, text):
-    add = chr(ord(character) + int(digit))
+    base = ord("a") if character.islower() else ord("A")
+    add = chr((ord(character) - base + int(digit)) % 26 + base)
     coded += add
 
 print(f"Zakodowane słowo: {coded} ")
