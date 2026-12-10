@@ -8,9 +8,9 @@ while not word or not all(character in alphabet for character in word):
 
 while True:
     try:
-        type = int(input("Chcesz zakodować czy odkodować? 1 - kodowanie, 2 - odkodowanie. "))
-        while type != 1 and type != 2:
-            type = int(input("Niepoprawna wartość. Wybierz 1 dla kodowania lub 2 dla odkodowania. "))
+        codetype = int(input("Chcesz zakodować czy odkodować? 1 - kodowanie, 2 - odkodowanie. "))
+        while codetype != 1 and codetype != 2:
+            codetype = int(input("Niepoprawna wartość. Wybierz 1 dla kodowania lub 2 dla odkodowania. "))
         break
     except ValueError:
         print("Błąd. ")
@@ -46,7 +46,7 @@ text = text.partition(".")[2]
 coded = ""
 decoded = ""
 
-if type == 1:
+if codetype == 1:
     for character, digit in zip(word, text):
         base = ord("a") if character.islower() else ord("A")
         add = chr((ord(character) - base + int(digit)) % 26 + base)
@@ -54,10 +54,10 @@ if type == 1:
 
     print(f"Zakodowane słowo: {coded} ")
 
-elif type == 2:
+elif codetype == 2:
     for character, digit in zip(word, text):
         base = ord("a") if character.islower() else ord("A")
         add = chr((ord(character) - base - int(digit)) % 26 + base)
         decoded += add
 
-    print(f"Zakodowane słowo: {decoded} ")
+    print(f"Odkodowane słowo: {decoded} ")
