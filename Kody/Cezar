@@ -1,0 +1,25 @@
+print("Szyfr cezara. ")
+alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+while True:
+    word = input("Podaj słowo: ")
+    if all(character in alphabet for character in word):
+        break
+    else:
+        print("Błąd. ")
+
+while True:
+    try:
+        key = int(input("Podaj klucz kodowania: "))
+        break
+    except ValueError:
+        print("Błąd. ")
+
+coded = ""
+
+for character in word:
+    base = ord("a") if character.islower() else ord("A")
+    added = chr((ord(character) - base + key) % 26 + base)
+    coded += added
+
+print(f"Zakodowane słowo: {coded}")
