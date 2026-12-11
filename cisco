@@ -1,0 +1,83 @@
+print("Program szyfrujący")
+alphabet = "abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+vowel = "aeiouYAEIOUY"
+consonant ="bcdfghjklmnprqstvwxzBCDFGHJKLMNPRQSTVWXZ"
+digits = "0123456789"
+
+while True:
+    try:
+        word = input("Podaj słowo: ")
+        if all(character in alphabet or character in digits for character in word):
+            break
+        else:
+            print("Błąd. ")
+    except ValueError:
+        print("Błąd. ")
+
+while True:
+    try:
+        choice = int(input("Wybierz opcję: 1 - szyfrowanie, 2 - odszyfrowanie. "))
+        if choice == 1 or choice == 2:
+            break
+        else:
+            print("Błąd. ")
+    except ValueError:
+        print("Błąd. ")
+
+while True:
+    try:
+        key = int(input("Podaj klucz kodowania: "))
+        break
+    except ValueError:
+        print("Błąd. ")
+
+print(f"Podane słowo: {word}")
+
+result1 = str(word)
+coded = ""
+
+print(f"Zakodowane słowo: {word}")
+
+if choice == 1:
+    for character in word:
+        base = ord("a") if character.islower() else ord("A")
+        added = chr((ord(character) - base + key) % 26 + base)
+        coded += added
+
+        print(f"Zakodowane słowo: {coded}")
+
+        result = str(coded)
+        newcoded = ""
+
+    if result[0] in vowel and result[0] in consonant:
+        for character in result:
+            base = ord("a") if character.islower() else ord("A")
+            newadded = chr((ord(character) - base + key) % 26 + base)
+            newcoded += newadded
+
+            print(f"Zakodowane słowo: {newcoded}")
+
+    if coded[0] in digits:
+        coded = coded[::-1]
+        print(f"Zakodowane słowo: {coded}")
+
+elif choice == 2:
+    for character in word:
+        base = ord("a") if character.islower() else ord("A")
+        added = chr((ord(character) - base - key) % 26 + base)
+        coded += added
+
+    result = str(coded)
+    newcoded = ""
+
+    if result[0] in vowel and result[0] in consonant:
+        for character in result:
+            base = ord("a") if character.islower() else ord("A")
+            newadded = chr((ord(character) - base - key) % 26 + base)
+            newcoded += newadded
+
+            print(f"Zakodowane słowo: {newcoded}")
+
+    if coded[0] in digits:
+        coded = coded[::-1]
+        print(f"Odkodowane słowo: {coded}")
