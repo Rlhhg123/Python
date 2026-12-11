@@ -1,0 +1,109 @@
+print("Program szyfrujący")
+alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+vowel = "aeiouyAEIOUY"
+consonant = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
+digits = "0123456789"
+
+while True:
+    word = input("Podaj słowo: ")
+    if word != "" and all(character in alphabet or character in digits for character in word):
+        break
+    else:
+        print("Błąd.")
+
+while True:
+    try:
+        choice = int(input("Wybierz opcję: 1 - szyfrowanie, 2 - odszyfrowanie. "))
+        if choice == 1 or choice == 2:
+            break
+        else:
+            print("Błąd.")
+    except ValueError:
+        print("Błąd.")
+
+while True:
+    try:
+        key = int(input("Podaj klucz kodowania: "))
+        break
+    except ValueError:
+        print("Błąd.")
+
+print(f"Podane słowo: {word}")
+
+coded = ""
+
+if choice == 1:
+    for character in word:
+        if character.islower():
+            base = ord("a")
+            added = chr((ord(character) - base + key) % 26 + base)
+            coded += added
+        elif character.isupper():
+            base = ord("A")
+            added = chr((ord(character) - base + key) % 26 + base)
+            coded += added
+        else:
+            coded += character
+
+    print(f"Po szyfrze Cezara: {coded}")
+
+    if word[0] in digits:
+        word = word[::-1]
+        print(f"Zakodowane słowo: {word}")
+
+    elif word[0] in vowel:
+        line1 = ""
+        line2 = ""
+        line3 = ""
+        line4 = ""
+        position = 0
+        direction = 1
+
+        for character in word:
+            if position == 0:
+                line1 += character
+                direction = 1
+            elif position == 1:
+                line2 += character
+            elif position == 2:
+                line3 += character
+            elif position == 3:
+                line4 += character
+                direction = -1
+
+            position += direction
+
+        word = line1 + line2 + line3 + line4
+        print(f"Zakodowane słowo: {word}")
+
+    elif word[0] in consonant:
+        cols = abs(key)
+        if cols < 2:
+            cols = 2
+        if cols > len(word):
+            cols = len(word)
+
+        coded_col = ""
+        for start_col in range(cols):
+            i = start_col
+            while i < len(word):
+                coded_col += word[i]
+                i += cols
+
+        word = coded_col
+        print(f"Zakodowane słowo: {word}")
+
+elif choice == 2:
+    for character in word:
+        if character.islower():
+            base = ord("a")
+            added = chr((ord(character) - base - key) % 26 + base)
+            word += added
+        elif character.isupper():
+            base = ord("A")
+            added = chr((ord(character) - base - key) % 26 + base)
+            word += added
+        else:
+            word += character
+
+    print(f"Odkodowane słowo: {word}")
