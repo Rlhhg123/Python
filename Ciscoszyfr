@@ -1,0 +1,114 @@
+print("Program szyfrujący")
+alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+vowel = "aeiouyAEIOUY"
+consonant = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
+digits = "0123456789"
+
+while True:
+    word = input("Podaj słowo: ")
+    if word != "" and all(character in alphabet or character in digits for character in word):
+        break
+    else:
+        print("Błąd.")
+
+while True:
+    try:
+        choice = int(input("Wybierz opcję: 1 - szyfrowanie, 2 - odszyfrowanie. "))
+        if choice == 1 or choice == 2:
+            break
+        else:
+            print("Błąd.")
+    except ValueError:
+        print("Błąd.")
+
+while True:
+    try:
+        key = int(input("Podaj klucz kodowania: "))
+        break
+    except ValueError:
+        print("Błąd.")
+
+print(f"Podane słowo: {word}")
+
+coded = ""
+
+if choice == 1:
+    # 1. Szyfr Cezara
+    for character in word:
+        if character.islower():
+            base = ord("a")
+            added = chr((ord(character) - base + key) % 26 + base)
+            coded += added
+        elif character.isupper():
+            base = ord("A")
+            added = chr((ord(character) - base + key) % 26 + base)
+            coded += added
+        else:
+            coded += character
+
+    print(f"Po szyfrze Cezara: {coded}")
+
+    # 2. Sprawdzenie pierwszego znaku po Cezarze
+    if coded[0] in digits:
+        coded = coded[::-1]
+        print(f"Zakodowane słowo: {coded}")
+
+    elif coded[0] in vowel:
+        # Szyfr płotowy (4 linie) bez fence, rails, row i step
+        line1 = ""
+        line2 = ""
+        line3 = ""
+        line4 = ""
+        pos = 0
+        direction = 1
+
+        for character in coded:
+            if pos == 0:
+                line1 += character
+                direction = 1
+            elif pos == 1:
+                line2 += character
+            elif pos == 2:
+                line3 += character
+            elif pos == 3:
+                line4 += character
+                direction = -1
+
+            pos += direction
+
+        coded = line1 + line2 + line3 + line4
+        print(f"Zakodowane słowo: {coded}")
+
+    elif coded[0] in consonant:
+        # Szyfr kolumnowy
+        cols = abs(key)
+        if cols < 2:
+            cols = 2
+        if cols > len(coded):
+            cols = len(coded)
+
+        coded_col = ""
+        for start_col in range(cols):
+            i = start_col
+            while i < len(coded):
+                coded_col += coded[i]
+                i += cols
+
+        coded = coded_col
+        print(f"Zakodowane słowo: {coded}")
+
+elif choice == 2:
+    # Odszyfrowanie szyfru Cezara
+    for character in word:
+        if character.islower():
+            base = ord("a")
+            added = chr((ord(character) - base - key) % 26 + base)
+            coded += added
+        elif character.isupper():
+            base = ord("A")
+            added = chr((ord(character) - base - key) % 26 + base)
+            coded += added
+        else:
+            coded += character
+
+    print(f"Odkodowane słowo: {coded}")
