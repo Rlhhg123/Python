@@ -47,9 +47,9 @@ if choice == 1:
 
     print(f"Po szyfrze Cezara: {coded}")
 
-    if coded[0] in digits:
-        coded = coded[::-1]
-        print(f"Zakodowane słowo: {coded}")
+    if word[0] in digits:
+        word = word[::-1]
+        print(f"Zakodowane słowo: {word}")
 
     elif coded[0] in vowel:
         line1 = ""
